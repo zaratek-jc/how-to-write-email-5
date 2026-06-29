@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Writing Task - Colegio San Ignacio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --san-ignacio-blue: #0056b3;
+            --light-bg: #f8f9fa;
+            --text-main: #2d3436;
+            --border: #dcdde1;
+            --success: #27ae60;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 850px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        header {
+            background-color: var(--san-ignacio-blue);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        header p {
+            font-weight: 300;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .content { padding: 30px; }
+
+        .student-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        select, textarea {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            outline-color: var(--san-ignacio-blue);
+            width: 100%;
+            background-color: white;
+            font-family: inherit;
+        }
+
+        .task-box {
+            background: #e9ecef;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--san-ignacio-blue);
+        }
+
+        .image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 25px 0 10px 0;
+            width: 100%;
+        }
+
+        .iframe-box {
+            width: 100%;
+            max-width: 750px;
+            height: 480px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        textarea {
+            height: 300px;
+            padding: 20px;
+            resize: vertical;
+            margin-top: 15px;
+            margin-bottom: 25px;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.5fr;
+            gap: 10px;
+        }
+
+        button {
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .btn-save { background: #eee; color: #444; }
+        .btn-resume { background: #eee; color: #444; }
+        .btn-download { background: var(--san-ignacio-blue); color: white; }
+
+        button:hover { filter: brightness(0.9); transform: translateY(-1px); }
+        button:active { transform: translateY(0); }
+
+        @media (max-width: 600px) {
+            .student-info, .actions { grid-template-columns: 1fr; }
+            header h1 { font-size: 1.4rem; }
+            .iframe-box { height: 320px; }
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <header>
+        <h1>COLEGIO SAN IGNACIO</h1>
+        <p>Writing Task Assessment - How to write an email</p>
+    </header>
+
+    <div class="content">
+        <div class="student-info">
+            <div>
+                <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 5px;">Choose Class:</label>
+                <select id="studentClass">
+                    <option value="">-- Choose Class --</option>
+                    <option value="8th Grade A">8th Grade A</option>
+                    <option value="8th Grade B">8th Grade B</option>
+                    <option value="8th Grade C">8th Grade C</option>
+                </select>
+            </div>
+            <div>
+                <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 5px;">Choose Student:</label>
+                <select id="studentName" disabled>
+                    <option value="">-- Choose Class First --</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="task-box">
+            <p><strong><em>Please carefully observe the model email. Re write it completely adding your personal details like excuses, dates and name in the writing area below.</em></strong></p>
+
+<p><strong><em>Step 1: Download your task. Step 2: Upload it to Classroom</em></strong></p>
+            
+            <div class="image-container">
+                <div class="iframe-box">
+                    <iframe src="https://drive.google.com/file/d/1o9Ez02MEYEY8cAjuCpmEswiqiHBcWGql/preview"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <textarea id="writingArea" placeholder="Write your full task response here..."></textarea>
+
+        <div class="actions">
+            <button id="btnSave" class="btn-save">Save Progress</button>
+            <button id="btnResume" class="btn-resume">Resume</button>
+            <button id="btnDownload" class="btn-download">Download (.doc)</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+
+        const studentsDatabase = {
+            "8th Grade A": ["Barra Sanz Pía Del Pilar", "Carrizo Montecinos Tamara Isabel", "Chávez Hernández Joaquín Ignacio", "Cheung Abarzúa Chienyi Francisco", "Coloma Zúñiga Amara Eluney", "Díaz Castro Catalina Matilda", "Díaz Cortés Benjamín Alonso", "Espinosa Cornejo Amanda Catalina", "Espinoza García Cristóbal Guillermo", "González Narváez Emilia Fernanda", "González Valdebenito Tomás Felipe", "Guzmán Zamora Josefina Paz", "Henríquez Pozo Baltasar", "Hernández Callejas Salvador", "Jara Villanueva Florencia Sofía", "Jorquera Guzmán Camila Ignacia", "Linares Sirit Mathias Alejandro", "Lobos Arredondo Santiago Alonso", "Mahncke Monsalve Benjamín Alonso", "Mardones Villalón Martín Ignacio", "Moreno Tejias Santiago José", "Ovalle Navarrete Amanda Carolina", "Pereira Mora Josefa Melina", "Pino Carrasco Paula Elisa", "Reyes Bichara Santiago Said", "Rochd Garrido Karim Abdu", "Rojas Reyes Jonas Ignacio", "Rojas Soto Amanda Ignacia", "Santander Poblete Pascale Monserrat", "Sepúlveda Rebolledo Pía Catalina", "Squella Troncoso Ignacio Enrique", "Tobar González Tomás Pablo", "Torres Cena Javier Ignacio", "Ulloa Bravo Nicolás Alonso", "Vaccarella Henríquez Diego Antonio", "Vergara Fuenzalida Martina Belén", "Zamora Moreno Gaspar Emilio"],
+            "8th Grade B": ["Acuña Cifras Magdalena Paz", "Arteaga Córdova Maximiliano Andrés", "Brunet Cuellar Esteban Daniel", "Castro Cepeda Maximiliano", "Contreras Pozo Francisca Emilia", "Cordero Quiroz Isabella Ignacia", "Cukic Luengo Belén Antonia", "Del Campo Díaz Martín", "Díaz Navarrete Santiago Ignacio", "Dotte Ramírez Bruno Alonso", "Filippi Cvjetkovic Amparo", "Flores Martínez Dominga Paz", "Fuentes Vásquez Martina Ignacia", "Gutiérrez Urtulla Cristóbal Patricio", "Ibarra Barraza Ema Francisca", "Madariaga Cheix Agustín Matías", "Mella González Paz Isidora", "Molina Bardelli Isidora Agustina", "Morales Ibarra Adolfo Cristóbal", "Neculqueo Mura José Manuel", "Olivares Fincheira Isidora Fernanda", "Olivares Vidal Cristóbal Elías", "Orellana Hernández Borja Ignacio", "Osorio Cortez Benjamín Alejandro", "Osorno Arriagada Emma Magdalena", "Ovalle Navarrete Antonia Carolina", "Peredo Jansana Matías", "Pérez González Matías Ignacio", "Pérez Villalobos Camila Isidora", "Roa Ramírez José Tomás", "Ruiz Urzúa Emilia", "Salinas Bustamante Isidora Agustina", "Sánchez Ortiz Tomás Eduardo", "Silva Ortega Gabriel Enrique", "Trullén Robledo Pablo Renato", "Vargas Abarca Renato Gustavo", "Vines Zúñiga Francisco Antonio"],
+            "8th Grade C": ["Ahumada Villagra Agustín Pascual", "Arce Ramírez Isidora Alejandra", "Arellano Jorquera Amanda Jesús", "Badilla Díaz Valentina Anaís", "Baeza Ara Baltasar Ignacio", "Barrientos Casas-Cordero Rafael Emilio", "Basaure Mora Emilio Santiago", "Blondel Palza Cristóbal José", "Bruna Rodríguez Laura Victoria", "Cabezas Cárdenas Jose-Ignacio", "Díaz Bravo Antonio Eduardo", "Fernández Bustos Ignacia Francisca", "Goncalves Freire Ana Maria", "Granadino Inostroza Matías Felipe", "Gutiérrez Ferrando Marco Agustín", "Ite Hernández Bruno León", "Izaga Franco Martín Ignacio", "León Rosales Nicolás Alonso", "Madariaga Olave Amanda Victoria", "Mazuela Troncoso Alfredo Antonio", "Muñoz Olivos Franco André", "Muñoz Tobar Gabriel Ignacio", "Navarro Espinoza Pascal Rebeca", "Olivares Guajardo Agustina Antonella", "Osorio Bernal Diego Vicente", "Padilla Romero Trinidad Isabel", "Palma González Benjamín Diego", "Pérez Paredes Benjamín Alfonso", "Romero Gatica Gabriel Alejandro", "Ruiz Llano Javiera Ignacia", "Salazar Belmar Consthanza Elizabeth", "Sepúlveda de los Ríos Cybele Carolina", "Torres Ramírez Domingo", "Valenzuela Albornoz Matilde Ignacia", "Valiente Núñez Julián Agustín", "Videla Andia Mateo Francisco", "Zapata Arancibia Antonia Emilia"]
+        };
+
+        const courseSelect = document.getElementById('studentClass');
+        const studentSelect = document.getElementById('studentName');
+
+        courseSelect.addEventListener('change', updateStudentList);
+        document.getElementById('btnSave').addEventListener('click', saveData);
+        document.getElementById('btnResume').addEventListener('click', loadData);
+        document.getElementById('btnDownload').addEventListener('click', downloadWord);
+
+        function updateStudentList() {
+            const selectedCourse = courseSelect.value;
+            studentSelect.innerHTML = "";
+
+            if (selectedCourse && studentsDatabase[selectedCourse]) {
+                studentSelect.disabled = false;
+                
+                let options = '<option value="">-- Select Student Name --</option>';
+                studentsDatabase[selectedCourse].forEach(student => {
+                    options += `<option value="${student}">${student}</option>`;
+                });
+                studentSelect.innerHTML = options;
+            } else {
+                studentSelect.disabled = true;
+                studentSelect.innerHTML = '<option value="">-- Choose Class First --</option>';
+            }
+        }
+
+        function saveData() {
+            const data = {
+                course: courseSelect.value,
+                name: studentSelect.value,
+                text: document.getElementById('writingArea').value
+            };
+            localStorage.setItem('sanIgnacioWritingV3', JSON.stringify(data));
+            alert('Progress saved locally inside this browser.');
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('sanIgnacioWritingV3');
+            if (saved) {
+                const data = JSON.parse(saved);
+                courseSelect.value = data.course;
+                updateStudentList();
+                studentSelect.value = data.name;
+                document.getElementById('writingArea').value = data.text;
+                alert('Your last matching progress has been successfully restored.');
+            } else {
+                alert('No saved progress found on this device/browser.');
+            }
+        }
+
+        function downloadWord() {
+            const course = courseSelect.value || "Not_Specified";
+            const name = studentSelect.value || "Unknown_Student";
+            const text = document.getElementById('writingArea').value;
+
+            if(!courseSelect.value || !studentSelect.value) {
+                alert("Please select both your class and your name before downloading.");
+                return;
+            }
+
+            const escapedText = text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+
+            const htmlContent = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'></head>
+                <body>
+                    <div style="font-family: Arial, sans-serif; padding: 20px;">
+                        <h1 style="color: #0056b3; text-align: center;">COLEGIO SAN IGNACIO</h1>
+                        <p style="text-align: center; border-bottom: 2px solid #0056b3; padding-bottom: 10px; font-weight: bold;">Writing Task Report - Email 5</p>
+                        <br>
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                            <tr>
+                                <td style="padding: 5px; font-weight: bold; width: 150px;">Student Name:</td>
+                                <td style="padding: 5px;">${name}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px; font-weight: bold;">Course / Grade:</td>
+                                <td style="padding: 5px;">${course}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 5px; font-weight: bold;">Date of Submission:</td>
+                                <td style="padding: 5px;">${new Date().toLocaleDateString()}</td>
+                            </tr>
+                        </table>
+                        <hr style="border: 0; border-top: 1px solid #ccc; margin: 20px 0;">
+                        <h3>Student Response Content:</h3>
+                        <p style="white-space: pre-wrap; background-color: #f9f9f9; padding: 15px; border: 1px solid #eee; border-radius: 4px;">${escapedText || "No content provided."}</p>
+                    </div>
+                </body>
+                </html>`;
+
+            const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Email 5_${name.replace(/\s+/g, '_')}_${course.replace(/\s+/g, '_')}.doc`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+    });
+</script>
+</body>
+</html>
